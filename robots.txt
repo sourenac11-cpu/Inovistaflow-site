@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inovistaflow.com.au/sitemap.xml
