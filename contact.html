@@ -27,12 +27,57 @@
 <p class="lead">Book a free 15-minute call, or send a message and we'll get back to you within one business day.</p>
 </div></section>
 <section class="band"><div class="wrap split">
-<div class="form">
+<form class="form" id="enquiry" novalidate>
 <h2 style="font-size:clamp(24px,2.6vw,32px)">Get in touch</h2>
 <p class="lead" style="font-size:17px">Tell us a little about your business and what takes up most of your admin time. We'll get back to you within one business day to book your free call.</p>
-<a class="btn main" href="https://ig.me/m/inovistaflow" target="_blank" rel="noopener">Message us on Instagram</a>
-<a class="btn ghost" href="mailto:info@inovistaflow.com.au?subject=Free%20call%20enquiry">Email us</a>
+<div class="two">
+<label>Your name *<input name="name" autocomplete="name" required></label>
+<label>Business name<input name="business" autocomplete="organization"></label>
 </div>
+<div class="two">
+<label>Email *<input name="email" type="email" autocomplete="email" required></label>
+<label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<label>What industry are you in?<select name="industry">
+<option value="">Choose one</option>
+<option>Trades and home services</option>
+<option>Car detailing and mobile services</option>
+<option>Health, beauty and wellness</option>
+<option>Real estate and property</option>
+<option>Professional services</option>
+<option>Other</option>
+</select></label>
+<fieldset><legend>What would you like help with?</legend>
+<div class="chips"><label class="chip"><input type="checkbox" name="help" value="Enquiry and quote automation"><span>Enquiry and quote automation</span></label><label class="chip"><input type="checkbox" name="help" value="Customer follow-ups and aftercare"><span>Customer follow-ups and aftercare</span></label><label class="chip"><input type="checkbox" name="help" value="Google reviews and reputation"><span>Google reviews and reputation</span></label><label class="chip"><input type="checkbox" name="help" value="Bookings and reminders"><span>Bookings and reminders</span></label><label class="chip"><input type="checkbox" name="help" value="Invoicing and admin workflows"><span>Invoicing and admin workflows</span></label><label class="chip"><input type="checkbox" name="help" value="Not sure yet"><span>Not sure yet</span></label></div>
+</fieldset>
+<label>What takes up most of your admin time?<textarea name="message" placeholder="E.g. writing quotes at night, chasing follow-ups, replying to the same questions..."></textarea></label>
+<label>How did you hear about us?<select name="source">
+<option value="">Choose one</option>
+<option>Google</option>
+<option>Instagram</option>
+<option>Referral from a friend or client</option>
+<option>Other</option>
+</select></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="btn main" type="submit">Send enquiry</button>
+<p class="form-msg" role="status" aria-live="polite"></p>
+<p class="small">Prefer to message? <a href="https://ig.me/m/inovistaflow" target="_blank" rel="noopener">DM us on Instagram</a> or <a href="mailto:info@inovistaflow.com.au?subject=Free%20call%20enquiry">email us</a>.</p>
+</form>
+<script>
+(function(){
+var f=document.getElementById('enquiry'),msg=f.querySelector('.form-msg'),btn=f.querySelector('button');
+f.addEventListener('submit',function(e){
+e.preventDefault();
+if(!f.elements['name'].value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements['email'].value.trim())){msg.textContent='Please add your name and a valid email.';msg.className='form-msg err';return;}
+var d=new URLSearchParams();
+new FormData(f).forEach(function(v,k){d.has(k)?d.set(k,d.get(k)+', '+v):d.append(k,v);});
+btn.disabled=true;btn.textContent='Sending...';
+fetch('https://script.google.com/macros/s/AKfycbz_2oWptyqIkdSAI7U1L_SXr_I_uQrijrNmWbMWSTMW8eLVlqXjRA8IbI_V6pjISkXjvg/exec',{method:'POST',mode:'no-cors',body:d}).then(function(){
+f.innerHTML='<h2 style="font-size:clamp(24px,2.6vw,32px)">Thanks, we\'ve got it.</h2><p class="lead" style="font-size:17px">We\'ll be in touch within one business day to book your free call. Keep an eye on your inbox for a confirmation email.</p>';
+}).catch(function(){btn.disabled=false;btn.textContent='Send enquiry';msg.textContent='Something went wrong. Please email info@inovistaflow.com.au instead.';msg.className='form-msg err';});
+});
+})();
+</script>
 <div class="contact-list">
 <div><b>Email</b><a href="mailto:info@inovistaflow.com.au">info@inovistaflow.com.au</a></div>
 <div><b>Based in</b>Sydney, NSW</div>
