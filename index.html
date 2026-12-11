@@ -40,6 +40,40 @@
 <a class="btn reviews" href="https://share.google/lr3f4GG30DMOdgp7I" target="_blank" rel="noopener">See our Google reviews <span aria-hidden="true">→</span></a>
 </div></section>
 
+<section class="band demo"><div class="wrap">
+<div class="head"><h2>See it in action.</h2><p class="lead">It's 9:41 pm. You're having dinner, and a customer asks for a quote. Here's what happens while you eat.</p></div>
+<div class="demo-grid">
+<ol class="story">
+<li data-step="0"><span class="num">1</span><div><h3>A customer asks for a quote</h3><p>Jake messages your website at 9:41 pm asking about a ceramic coating.</p></div></li>
+<li data-step="1"><span class="num">2</span><div><h3>We write the quote for you</h3><p>Your system drafts the reply and price using your services, your prices and the way you talk.</p></div></li>
+<li data-step="2"><span class="num">3</span><div><h3>You check it and tap approve</h3><p>You get a notification, read it in 10 seconds and tap approve from your phone. Nothing is sent without your OK.</p></div></li>
+<li data-step="3"><span class="num">4</span><div><h3>Jake gets his quote in 2 minutes</h3><p>Fast replies win jobs. Most customers book whoever gets back to them first.</p></div></li>
+<li data-step="4"><span class="num">5</span><div><h3>The follow-up looks after itself</h3><p>After the job, a review request goes out automatically. You don't have to remember a thing.</p></div></li>
+</ol>
+<div class="feed" aria-label="Example of an enquiry being handled automatically">
+<div class="feed-top"><span class="live"><i></i>Live</span><span class="feed-title">Your phone</span><span class="eg">Example</span></div>
+<ol class="events">
+<li><span class="ic">✉</span><div><b>New enquiry from Jake M.</b><small>"How much for a ceramic coating on a Ranger?"</small></div><time>9:41 pm</time></li>
+<li><span class="ic">✦</span><div><b>Quote drafted, in your words</b><small>2-stage correction + ceramic coating · $890</small></div><time>9:41 pm</time></li>
+<li class="hold"><span class="ic">◷</span><div><b>Waiting for your OK</b><small>Tap approve from your phone</small></div><span class="ok">Approve</span></li>
+<li><span class="ic">✓</span><div><b>Quote sent to Jake</b><small>2 minutes after he asked</small></div><time>9:43 pm</time></li>
+<li><span class="ic">★</span><div><b>Review request scheduled</b><small>Goes out 2 days after the job</small></div><time>auto</time></li>
+</ol>
+<div class="feed-stats"><div><b>2 min</b><span>to reply</span></div><div><b>0</b><span>typed by you</span></div><div><b>10 sec</b><span>of your time</span></div></div>
+</div>
+</div>
+<p class="demo-foot">This is one example. We build the same idea around your business, your tools and your way of working. <a href="services/quote-automation.html">More about quote automation →</a></p>
+</div></section>
+<script>
+(function(){var f=document.querySelector('.demo');if(!f)return;
+var items=[].slice.call(f.querySelectorAll('.events li')),steps=[].slice.call(f.querySelectorAll('.story li'));
+function show(k){items.forEach(function(i,j){i.classList.toggle('on',j<=k)});steps.forEach(function(s,j){s.classList.toggle('active',j===k);s.classList.toggle('done',j<k)});}
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(items.length-1);steps.forEach(function(s){s.classList.remove('active')});return;}
+var n=-1,timer=null,started=false;
+function tick(){n++;if(n>=items.length){n=-1;show(-1);timer=setTimeout(tick,900);return;}show(n);timer=setTimeout(tick,n===2?3200:2600);}
+steps.forEach(function(s,j){s.addEventListener('click',function(){clearTimeout(timer);n=j;show(j);timer=setTimeout(tick,6000);})});
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;tick();}},{threshold:.35});io.observe(f);})();
+</script>
 
 <section class="band" id="automate"><div class="wrap">
 <div class="head"><h2>Less admin. Your business, running smoother and far more efficiently.</h2><p class="lead">Every business is different. Here's some of what we can take off your plate.</p></div>
@@ -72,13 +106,25 @@
 <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg></div><h3>High standards</h3><p>We hold ourselves to high expectations, and every system we build has to earn its place in your business.</p></div>
 </div>
 </div></section>
+<section class="band trust"><div class="wrap">
+<div class="head"><h2>Your business is in safe hands.</h2><p class="lead">You're trusting us with your inbox, your customers and your reputation. Here's how we look after them.</p></div>
+<div class="why icons">
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div><h3>Nothing goes out without your OK</h3><p>New systems start in "drafts first" mode. You see every reply and quote before it's sent, and we only switch to automatic when you're happy.</p></div>
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Your accounts stay yours</h3><p>We build inside your own accounts wherever we can. If you ever leave, everything we built stays with you.</p></div>
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>No passwords shared</h3><p>We connect to your tools through their official, secure sign-in, so we never need your passwords.</p></div>
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Your data stays private</h3><p>Your information and your customers' information is only used to do the work you've asked for. Never sold, never shared for marketing.</p></div>
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div><h3>Clear agreement, fixed price</h3><p>You get a plain-English agreement and a fixed price before any work starts. No lock-in surprises.</p></div>
+<div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Australian business, real people</h3><p>Sydney based and run by Inovista Group Pty Ltd. You deal with us directly, every time.</p></div>
+</div>
+<p class="trust-links"><a href="privacy.html">Read our privacy policy →</a><a href="terms.html">How we work together →</a></p>
+</div></section>
 <section class="book band"><div class="wrap">
 <div><h2>Let us learn more about your business.</h2><p>A free 15-minute call. No pressure, just honest answers about what could save you time.</p></div>
 <a class="btn" href="contact.html">Book your free call</a>
 </div></section>
 <footer><div class="wrap">
 <img src="logo.svg" alt="Inovista Flow">
-<nav aria-label="Footer"><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:info@inovistaflow.com.au">info@inovistaflow.com.au</a><a href="https://www.instagram.com/inovistaflow/">Instagram</a></nav>
+<nav aria-label="Footer"><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:info@inovistaflow.com.au">info@inovistaflow.com.au</a><a href="https://www.instagram.com/inovistaflow/">Instagram</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 <div>© <span class="yr">2026</span> Inovista Flow · Sydney, NSW</div>
 </div></footer>
 <script>document.querySelectorAll('[data-carousel]').forEach(c=>{const t=c.querySelector('.track');const step=()=>{const card=t.querySelector('.card');return card?card.getBoundingClientRect().width+18:300};c.querySelector('.prev').onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});c.querySelector('.next').onclick=()=>t.scrollBy({left:step(),behavior:'smooth'})});
