@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0B0D10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261211b">
+<link rel="stylesheet" href="../styles.css?v=20261219">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -53,6 +53,36 @@
 <div class="card"><div class="k">Works with</div><p>Outlook, Gmail and website forms.</p></div>
 </div>
 </div></section>
+<section class="band calc-band" id="calculator"><div class="wrap">
+<div class="calc">
+<div class="calc-head">
+<div class="k">Calculator</div>
+<h2>What are your missed enquiries worth?</h2>
+<p class="lead">Put in your own numbers to see how much work slips away when enquiries wait too long for a reply.</p>
+</div>
+<form class="calc-grid" onsubmit="return false">
+<label><span>Missed or late enquiries a month</span><input type="number" inputmode="numeric" min="0" step="1" id="c-missed" value="60"></label>
+<label><span>Extra you'd win with an instant reply (%)</span><input type="number" inputmode="decimal" min="0" max="100" step="1" id="c-win" value="20"></label>
+<label><span>Of those, jobs that go ahead (%)</span><input type="number" inputmode="decimal" min="0" max="100" step="1" id="c-go" value="75"></label>
+<label><span>Profit per job ($)</span><input type="number" inputmode="decimal" min="0" step="10" id="c-profit" value="300"></label>
+</form>
+<div class="calc-out" aria-live="polite">
+<div><div class="big" id="c-jobs">9</div><div class="lbl">extra jobs a month</div></div>
+<div><div class="big" id="c-month">$2,700</div><div class="lbl">extra profit a month</div></div>
+<div><div class="big" id="c-year">$32,400</div><div class="lbl">extra profit a year</div></div>
+</div>
+<p class="calc-note">An estimate only, based on the numbers you enter. Use profit per job (after materials and labour), not the full job price.</p>
+<div class="cta"><a class="btn main" href="../contact.html">Talk through your numbers</a></div>
+</div>
+</div></section>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var f=new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0});
+function n(i,max){var v=parseFloat($(i).value);if(!isFinite(v)||v<0)v=0;if(max&&v>max)v=max;return v}
+function run(){var jobs=n('c-missed')*n('c-win',100)/100*n('c-go',100)/100;var m=jobs*n('c-profit');
+$('c-jobs').textContent=(Math.round(jobs*10)/10).toLocaleString('en-AU');$('c-month').textContent=f.format(m);$('c-year').textContent=f.format(m*12)}
+['c-missed','c-win','c-go','c-profit'].forEach(function(i){$(i).addEventListener('input',run)});run()})();
+</script>
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap split">
 <h2 style="font-size:clamp(30px,3.8vw,46px)">Questions</h2>
 <div>
